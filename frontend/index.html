@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ledger — Habit Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">LG</span>
+      <div>
+        <h1>Ledger</h1>
+        <p class="brand-sub">daily habit log</p>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-head">
+        <h2>Habits</h2>
+        <div class="sidebar-section-actions">
+          <button id="addFolderBtn" class="icon-btn" title="New folder">📁</button>
+          <button id="addHabitBtn" class="icon-btn" title="Add habit">+</button>
+        </div>
+      </div>
+      <div id="habitTree" class="habit-tree"></div>
+    </div>
+
+    <div class="sidebar-section stats-section">
+      <div class="sidebar-section-head">
+        <h2>This month</h2>
+      </div>
+      <ul id="statsList" class="stats-list"></ul>
+    </div>
+
+    <div class="sidebar-section" style="margin-top: auto;">
+      <button id="logoutBtn" class="today-btn" style="width:100%;">Log out</button>
+    </div>
+  </aside>
+
+  <!-- Main calendar -->
+  <main class="main">
+    <header class="calendar-header">
+      <button id="prevMonth" class="nav-btn">&larr;</button>
+      <h2 id="monthLabel">Month Year</h2>
+      <button id="nextMonth" class="nav-btn">&rarr;</button>
+      <button id="todayBtn" class="today-btn">Today</button>
+    </header>
+
+    <div class="weekday-row">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span>
+      <span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+
+    <div id="calendarGrid" class="calendar-grid"></div>
+  </main>
+
+</div>
+
+<!-- Day detail modal -->
+<div id="dayModal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalDateLabel">Day</h3>
+      <button id="closeModal" class="icon-btn">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div id="modalHabitChecklist" class="modal-habit-list"></div>
+
+      <div class="modal-note-section">
+        <label for="dayNote">What happened today</label>
+        <textarea id="dayNote" placeholder="Log anything — workouts, meals, mood, work done..."></textarea>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button id="saveDayBtn" class="primary-btn">Save entry</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit habit modal -->
+<div id="habitModal" class="modal-overlay hidden">
+  <div class="modal small">
+    <div class="modal-header">
+      <h3 id="habitModalTitle">New habit</h3>
+      <button id="closeHabitModal" class="icon-btn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <label for="habitNameInput">Name</label>
+      <input id="habitNameInput" type="text" placeholder="e.g. Read 20 minutes" maxlength="60" />
+
+      <label for="habitColorInput">Color</label>
+      <div class="color-picker" id="colorPicker"></div>
+
+      <label for="habitFolderSelect">Folder</label>
+      <select id="habitFolderSelect"></select>
+
+      <input type="hidden" id="habitIdInput" />
+    </div>
+    <div class="modal-footer split">
+      <button id="deleteHabitBtn" class="danger-btn hidden">Delete</button>
+      <button id="saveHabitBtn" class="primary-btn">Save habit</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit folder modal -->
+<div id="folderModal" class="modal-overlay hidden">
+  <div class="modal small">
+    <div class="modal-header">
+      <h3 id="folderModalTitle">New folder</h3>
+      <button id="closeFolderModal" class="icon-btn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <label for="folderNameInput">Name</label>
+      <input id="folderNameInput" type="text" placeholder="e.g. World Cup Content" maxlength="60" />
+
+      <label for="folderColorInput">Color</label>
+      <div class="color-picker" id="folderColorPicker"></div>
+
+      <input type="hidden" id="folderIdInput" />
+    </div>
+    <div class="modal-footer split">
+      <button id="deleteFolderBtn" class="danger-btn hidden">Delete</button>
+      <button id="saveFolderBtn" class="primary-btn">Save folder</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

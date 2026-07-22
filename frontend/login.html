@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ledger — Log in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="login-screen">
+  <div class="login-card">
+    <div class="brand" style="justify-content:center; margin-bottom: 22px;">
+      <span class="brand-mark">LG</span>
+      <div>
+        <h1>Ledger</h1>
+        <p class="brand-sub">daily habit log</p>
+      </div>
+    </div>
+
+    <label for="passwordInput">Password</label>
+    <input id="passwordInput" type="password" placeholder="Enter your password" autofocus />
+    <p id="loginError" class="login-error hidden">Incorrect password. Try again.</p>
+
+    <button id="loginBtn" class="primary-btn" style="width:100%; margin-top: 14px;">Log in</button>
+  </div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+
+async function attemptLogin() {
+  const password = $("#passwordInput").value;
+  $("#loginError").classList.add("hidden");
+
+  const res = await fetch("/api/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  });
+
+  if (res.ok) {
+    window.location.href = "/";
+  } else {
+    $("#loginError").classList.remove("hidden");
+  }
+}
+
+$("#loginBtn").addEventListener("click", attemptLogin);
+$("#passwordInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") attemptLogin();
+});
+</script>
+</body>
+</html>
